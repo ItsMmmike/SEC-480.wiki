@@ -7,7 +7,7 @@ For this milestone, I will configure a new VyOS VM which will server as my inter
 (complete state snapshot)
 For this installation, I used the following specs for the new VM deployment:
 
-Name: FW01-480
+* Name: `FW01-480`
 * 1 CPU
 * 2GB RAM
 * 8GB Storage (Thin Provision)
