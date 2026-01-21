@@ -8,7 +8,7 @@ This course is an advanced level investigation into automation technologies such
 ## Table of Contents:
 
 ### Milestones:
-* [[Milestone 1 - ]]
+* [[Milestone 1 - Hypervisor Setup]]
 
 ### Misc Docs/Notes:
 * [[Labs]]
