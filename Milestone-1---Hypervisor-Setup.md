@@ -5,6 +5,7 @@ For this milestone we install and configure networking for our ESXi Server. In t
 
 ## Guide Pages:
 * [[Guide_Page_Template]]
+* [[VM Configuration]]
 
 ## Reflection:
 (Info on what worked, what didn't, takeaways?)
