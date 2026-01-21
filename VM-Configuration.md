@@ -2,9 +2,8 @@
 For this milestone, I will configure a new VyOS VM which will server as my internal Firewall/Router within my ESXi environment. Additionally I will setup a Xubuntu Management Box which will be used for remote management.
 
 ## SEC-480 FW01 - VyOS Config
+<img width="1282" height="540" alt="{15FECFEA-4343-474A-8F6B-9FFB85E3C2E3}" src="https://github.com/user-attachments/assets/cf564c85-53ff-4626-98c3-e0c900dbe6c1" />
 
-
-(complete state snapshot)
 For this installation, I used the following specs for the new VM deployment:
 
 * Name: `FW01-480`
@@ -16,14 +15,13 @@ For this installation, I used the following specs for the new VM deployment:
 * CD/ROM: "vyos-rolling-latest.iso"
 
 ### Install OS + Configure Admin User
-(screenshot)
 To install the OS, run the following command:
 ```bash
 # Installs VyOS From Live Boot
 install image
 ```
 
-From here, you will get prompted to setup an admin user and then reboot when complete.
+From here, you will get prompted to setup an admin user and then reboot when complete. Following the install, remove the install ISO and reboot.
 
 ### Initial Network Configuration
 > Login to FW01-480 Vyos and run the following commands to setup basic networking
