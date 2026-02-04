@@ -2,7 +2,7 @@
 For this milestone, I will configure a new VyOS VM which will server as my internal Firewall/Router within my ESXi environment. Additionally I will setup a Xubuntu Management Box which will be used for remote management.
 
 ## SEC-480 FW01 - VyOS Config
-<img width="1282" height="540" alt="{15FECFEA-4343-474A-8F6B-9FFB85E3C2E3}" src="https://github.com/user-attachments/assets/cf564c85-53ff-4626-98c3-e0c900dbe6c1" />
+<img width="722" height="220" alt="image" src="https://github.com/user-attachments/assets/3ae85d69-905f-487f-a11f-ff3e94247c6e" />
 
 For this installation, I used the following specs for the new VM deployment:
 
@@ -66,3 +66,15 @@ bash /home/vyos/FW01-480.sh
 ### Verify FW01 Functionality
 Again you should verify that you have internet access by successfully running:
 `ping google.com`
+
+## SEC-480 Mgmt01 - Xubuntu Config
+<img width="814" height="532" alt="image" src="https://github.com/user-attachments/assets/d87a596a-f7bc-401c-82b3-37ca04af8fb6" />
+
+The following specs were used for the deployment of the Mgmt01 VM:
+
+Name: `Mgmt01`
+* 2 CPU
+* 4GB RAM
+* 32GB Storage (Thin Provision)
+* NET-Adapter_1: (VM Network) --> Switch over to (Internal-Net) after completing basic config
+* CD/ROM: "xubuntu-25.04-desktop-amd64.iso"
