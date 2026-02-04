@@ -4,7 +4,9 @@ For this milestone we install and configure networking for our ESXi Server. In t
 > The setup is similar to the environment used in SYS-350 Enterprise Virtualization, so much of the existing documentation from my [previous tech journal](https://github.com/ItsMmmike/SYS-350/wiki/Milestone-1---Hypervisor-Setup) can be applied here.
 
 ## Guide Pages:
-* [[Guide_Page_Template]]
+* [[SuperMicro Remote Management via IPMI]]
+* [[Installing ESXi onto a SuperMicro Server]]
+* [[ESXi Host Configuration]]
 * [[VM Configuration]]
 
 ## Reflection:
