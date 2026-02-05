@@ -9,6 +9,7 @@ This course is an advanced level investigation into automation technologies such
 
 ### Milestones:
 * [[Milestone 1 - Hypervisor Setup]]
+* [[Milestone 2 - AD & vCenter Setup]]
 
 ### Misc Docs/Notes:
 * [[Labs]]
