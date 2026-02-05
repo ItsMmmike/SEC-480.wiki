@@ -72,7 +72,7 @@ Again you should verify that you have internet access by successfully running:
 
 The following specs were used for the deployment of the Mgmt01 VM:
 
-Name: `Mgmt01`
+Name: `Mgmt01-480`
 * 2 CPU
 * 4GB RAM
 * 32GB Storage (Thin Provision)
