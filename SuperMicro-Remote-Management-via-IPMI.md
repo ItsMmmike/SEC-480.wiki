@@ -9,7 +9,7 @@
 
 * For this Milestone, I used the Server's `iKVM/HTML5` Virtual Console Interface to help install ESXi onto the system. To access the Virtual Interface: `Login to the SuperMicro Server's IPMI` > Select `Remote Control` > Select `iKVM/HTML5` > Lastly, open a new instance of the `Virtual Web Interface`.
 
-<img width="927" height="290" alt="image" src="https://github.com/user-attachments/assets/28e30bd1-5f9b-4c78-8282-3f4b8e5cf4db" />
+<img width="927" height="303" alt="image" src="https://github.com/user-attachments/assets/05f461b3-552e-4092-980f-f78db8d2c186" />
 
 <img width="766" height="566" alt="image" src="https://github.com/user-attachments/assets/66fd7641-63a6-4248-a917-04bd7a4b8c45" />
 
