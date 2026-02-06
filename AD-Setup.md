@@ -66,9 +66,16 @@ powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 
 <img width="473" height="348" alt="image" src="https://github.com/user-attachments/assets/ab45a684-aecc-4791-964d-c96cb5063f86" />
 
-## Additional Troubleshooting
+### Additional Troubleshooting
 Post Sysprep we need to make sure that the Base VM’s MAC address is cleared for future deployments (avoiding MAC Address Conflicts). In the event that ESXi is unable to assign a new MAC address for new cloned systems, please proceed with the troubleshooting instructions below. Otherwise you should be able to skip this step for troubleshooting.
 
 To ensure that we get new MAC addresses for our cloned Base VM Images, we can edit the affected Base VM and remove/add a network adapter. From here we can verify that the MAC Address Field is blank, which will allow a new MAC Address to be assigned to any new clone deployments of the base VM on first startup.
 
 <img width="524" height="154" alt="image" src="https://github.com/user-attachments/assets/80c7efcb-b457-459c-97cd-cffaceb4a358" />
+
+## AD01-480 Configuration via Mgmt01
+From here, we can proceed with the configuration of our AD01 for the SEC-480 range environment. In terms of this assignment, we need to install and configure ADDS, DNS, and DHCP through SSH on Mgmt01. 
+
+To enable configuration of AD01 from Mgmt01, we first needed to set a static IP for AD01 to allow SSH into the host (Here this was set as `10.0.17.4`)
+
+(SSH to AD01 on Mgmt01)
