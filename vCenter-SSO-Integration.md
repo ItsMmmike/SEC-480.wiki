@@ -1,0 +1,47 @@
+# Configuring vCenter AD SSO Integration
+> In this milestone, we configure an AD SSO Integration for our vCenter Server in order to be able to setup user permissions for users/groups within the AD Domain. This is useful in enterprise environments as it can allow organizations to have more control how specific users and groups are able to interact with their internal/virtual resources.
+
+## Pre-Reqs:
+* Make sure that both AD01 and the vCenter Server are both using the same NTP Server (`pool.ntp.org`) - Important as both servers need to be able to sync with each other within a specific time-frame for this to work
+* Ensure that both your AD Domain and vCenter Environments have been set up and are in proper working order (See previous Guide Pages for more info)
+
+### Configuring vCenter via the Web Server Management Console
+> Once vCenter has been installed, you can configure additional settings such as NTP and vCenter Server Access
+
+* In order to access the Web Management Console, open a web broswer and navigate to `https://vcenter-server-name-here.name.local:5480`
+* Here I verify that the Time zone and NTP Settings are correct for my vCenter Server
+
+![image](https://github.com/user-attachments/assets/f4c48afd-7bf1-409b-9f78-2c8321cfd39f)
+
+
+
+## Adding a New AD Identity Source to vCenter:
+* In vCenter: Navigate to `Administration` > `Single Sign On` > `Configuration` > Select "Join AD" 
+
+![image](https://github.com/user-attachments/assets/c42b556a-165e-42e3-80d1-b044214d7e69)
+
+* From here, enter the relevant AD Information and Domain Admin Credentials to join the domain to vCenter.
+
+![image](https://github.com/user-attachments/assets/9d1036c2-f614-4e73-9220-ab11a65886ce)
+
+![image](https://github.com/user-attachments/assets/11a2fe1b-3fd2-4f76-b93e-1544fd2254bf)
+
+* Lastly, reboot the vCenter Server to apply the new changes. Your AD Domain should now be selected as the default/primary Identity Source used to login to vCenter similar to the screenshot below.
+
+![image](https://github.com/user-attachments/assets/4679ace1-5383-4a32-a56d-e9a88d3b13ca)
+
+
+## Adding Domain Admins to the vCenter Administrator Group
+> This essentially allows domain admins to have admin privileges to access the vCenter environment.
+
+* On AD01, I created a new "vSphere-Admins" Global Security Group and added Domain Admins to this Group (this includes my "michael-adm" user)
+
+![image](https://github.com/user-attachments/assets/bf654628-487b-407a-b7a8-4d761ff0f01e)
+
+* To add the new "vSpehre-Admins" group to the vSphere Administrator Group, I first navigated to `vCenter` > `Administration` > `Single Sign On` > `Users and Groups` > Under `Groups` I selected `Administrators` > Clicked on `Edit`, then added the michael.local "vSphere-Admins" group to the vCenter Administrators Group.
+
+![image](https://github.com/user-attachments/assets/b97596e1-0810-407b-9758-6bdf57891cb8)
+
+* Lastly, you should now be able to login and manage vCenter using my "michael-adm" domain admin user
+
+![image](https://github.com/user-attachments/assets/0ecc731a-0554-4693-bd4d-2a77190f42d5)
