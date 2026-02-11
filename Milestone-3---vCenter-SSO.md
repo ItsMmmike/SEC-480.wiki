@@ -2,6 +2,7 @@
 (Descrp of task)
 
 ## Guide Pages:
+* [[vCenter SSO Integration]]
 * [[Guide_Page_Template]]
 
 ## Reflection:
