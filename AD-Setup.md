@@ -78,4 +78,60 @@ From here, we can proceed with the configuration of our AD01 for the SEC-480 ran
 
 To enable configuration of AD01 from Mgmt01, we first needed to set a static IP for AD01 to allow SSH into the host (Here this was set as `10.0.17.4`)
 
-(SSH to AD01 on Mgmt01)
+<img width="540" height="370" alt="image" src="https://github.com/user-attachments/assets/701786a0-9df8-4196-a4d2-f96cb7ff6eae" />
+
+Once this is set, we can now access a new terminal session on AD01 from Mgmt01 via SSH as shown below.
+
+<img width="675" height="125" alt="image" src="https://github.com/user-attachments/assets/2a3e86f6-6b83-4a62-8044-1cf454e82ae8" />
+
+We can then configure the system hostname via Sconfig
+
+<img width="441" height="342" alt="image" src="https://github.com/user-attachments/assets/a16bf5cf-99c8-4b1d-9da4-4b4ac9f43fe8" />
+
+With these steps completed, I can then proceed with the installation and setup of services such as ADDS, DNS, and DHCP. This was done through the use of PowerShell scripts that I created for this deployment.
+
+### Install Part 1
+Here I downloaded [Part 1](https://github.com/ItsMmmike/SEC-480/blob/main/Milestone2/ADDS-Install01.ps1) of my setup script onto AD01, then ran the PowerShell script as local admin.
+
+<img width="561" height="306" alt="image" src="https://github.com/user-attachments/assets/6cc3eaeb-4c50-4333-aee9-12010fdd29cc" />
+
+This script is responsible for installing the Windows Server features for ADDS, DNS, and DHCP as well as creating the new domain and promoting AD01 into a Domain Controller.
+
+### Install Part 2
+[Part 2](https://github.com/ItsMmmike/SEC-480/blob/main/Milestone2/ADDS-Install02.ps1) of the setup script should have already been pre-downloaded onto AD01 towards the end of the Part 1 Script. The Part 2 Script should be run after the Part 1 Script completes and AD01 is rebooted as a Domain Controller.
+
+<img width="441" height="162" alt="image" src="https://github.com/user-attachments/assets/220db541-7366-4e42-b395-c10b60d39e51" />
+
+This Script is responsible for the post install setup of the DNS and DHCP services (as specified for this lab). Additionally we enable RDP on AD01 as well as create a new domain admin user.
+
+### DNS Records
+As specified in the lab instructions, I configured my DNS server with the following record entries.
+
+A Record: | PTR Record:
+-- | --
+fw01 | 10.0.17.2
+mgmt01 | 10.0.17.100
+ad01 | 10.0.17.4
+vCenter | 10.0.17.3
+
+* Screenshot of me using the `Get-DnsServerResourceRecord` command in PowerShell to verify that my DNS Records were properly configured
+<img width="1002" height="200" alt="image" src="https://github.com/user-attachments/assets/0e1ad4d1-a6a2-4894-a8ed-a38401aa14b7" />
+
+### DHCP Configuration
+Here is a reference that was used for my DHCP server scope setup.
+
+Setting Name | Value
+-- | --
+ScopeId | 10.0.17.0
+SubnetMask | 255.255.255.0
+Name | Infra DHCP
+Range | 10.0.17.101-10.0.17.150
+Lease | 8 Hr
+
+* Screenshot of the `Get-DhcpServerv4Scope` command being used in PowerShell to show my DHCP Scope Settings used for this environment
+<img width="1021" height="134" alt="image" src="https://github.com/user-attachments/assets/529e66e4-d512-46a1-9247-1a7e54f28bf0" />
+
+### User Creation
+Lastly, we created a new Named Domain Admin User to manage our environment. Confirmation of the new user creation can be seen below.
+
+<img width="966" height="314" alt="image" src="https://github.com/user-attachments/assets/9c761bd4-8294-4c74-97db-f41b133a45f5" />
