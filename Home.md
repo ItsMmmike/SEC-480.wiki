@@ -10,6 +10,9 @@ This course is an advanced level investigation into automation technologies such
 ### Milestones:
 * [[Milestone 1 - Hypervisor Setup]]
 * [[Milestone 2 - AD & vCenter Setup]]
+* [[Milestone 3 - vCenter SSO]]
+* [[Milestone 4 - Cloning with PowerCLI]]
+* [[Milestone 5 - 480 Utils]]
 
 ### Misc Docs/Notes:
 * [[Labs]]
