@@ -8,15 +8,55 @@
 ### Configuring vCenter via the Web Server Management Console
 > Once vCenter has been installed, you can configure additional settings such as NTP and vCenter Server Access
 
-* In order to access the Web Management Console, open a web broswer and navigate to `https://vcenter-server-name-here.name.local:5480`
+* In order to access the Web Management Console, open a web browser and navigate to `https://vcenter-server-name-here.name.local:5480`
 * Here I verify that the Time zone and NTP Settings are correct for my vCenter Server
 
 ![image](https://github.com/user-attachments/assets/f4c48afd-7bf1-409b-9f78-2c8321cfd39f)
 
+## Configuring NTP Servers for AD01
 
+### WinSrv NTP Config (PowerShell)
+
+On AD01, Open up a new Administrator PowerShell Terminal and run the following commands to setup NTP:
+```powershell
+# Uses W32tm to check NTP time sync status
+w32tm /query /status
+
+# Sets time AnnounceFlags to "5" (Indicates reliable source)
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\services\W32Time\Config" -Name "AnnounceFlags" -Value 5
+
+# Specify Specific NTP Pool Servers to Use (For this install, I'll use "pool.ntp.org")
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\w32time\Parameters" -Name "NtpServer" -Value pool.ntp.org
+
+# Enables NTP Server
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\w32time\TimeProviders\NtpServer" -Name "Enabled" -Value 1
+
+# Restart the Windows Time Service
+Restart-Service w32Time
+
+# Resyncs Windows Time Service
+w32tm /resync
+
+```
+
+```powershell
+### Troubleshooting:
+- Ensure that your system can connect to the specified time server pool (ipconfig /flushdns > ping)
+- Verify NTP Sync Status using "w32tm /query /status"
+
+# Configure NTP Server Settings via w32tm (use if above doesn't work)
+w32tm /config /manualpeerlist:<ntp ip address> /syncfromflags:manual /reliable:yes /update
+Restart-Service w32Time
+w32tm /resync
+
+```
+
+* A successful Windows NTP Time Sync should look similar to the screenshot below VV
+
+![image](https://github.com/user-attachments/assets/64ffd4cf-f825-4e39-a893-624742a4df3c)
 
 ## Adding a New AD Identity Source to vCenter:
-* In vCenter: Navigate to `Administration` > `Single Sign On` > `Configuration` > Select "Join AD" 
+* In vCenter: Navigate to `Administration` > `Single Sign On` > `Configuration` > Select "Identity Sources" > Select "Add" and specify Identity Source Type as "Active Directory over LDAP"
 
 ![image](https://github.com/user-attachments/assets/c42b556a-165e-42e3-80d1-b044214d7e69)
 
@@ -34,7 +74,7 @@
 ## Adding Domain Admins to the vCenter Administrator Group
 > This essentially allows domain admins to have admin privileges to access the vCenter environment.
 
-* On AD01, I created a new "vSphere-Admins" Global Security Group and added Domain Admins to this Group (this includes my "michael-adm" user)
+* On AD01, I created a new "vSphere-Admins" Global Security Group and added Domain Admins to this Group (this includes my "mike-adm" user)
 
 ![image](https://github.com/user-attachments/assets/bf654628-487b-407a-b7a8-4d761ff0f01e)
 
@@ -42,6 +82,6 @@
 
 ![image](https://github.com/user-attachments/assets/b97596e1-0810-407b-9758-6bdf57891cb8)
 
-* Lastly, you should now be able to login and manage vCenter using my "michael-adm" domain admin user
+* Lastly, you should now be able to login and manage vCenter using my "mike-adm" domain admin user
 
 ![image](https://github.com/user-attachments/assets/0ecc731a-0554-4693-bd4d-2a77190f42d5)
