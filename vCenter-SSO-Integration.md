@@ -56,19 +56,28 @@ w32tm /resync
 ![image](https://github.com/user-attachments/assets/64ffd4cf-f825-4e39-a893-624742a4df3c)
 
 ## Adding a New AD Identity Source to vCenter:
-* In vCenter: Navigate to `Administration` > `Single Sign On` > `Configuration` > Select "Identity Sources" > Select "Add" and specify Identity Source Type as "Active Directory over LDAP"
+* In vCenter: Navigate to `Administration` > `Single Sign On` > `Configuration` > Select `Identity Provider` > `Active Directory Domain` > Fill out information needed to join vcenter to your AD Domain.
 
 ![image](https://github.com/user-attachments/assets/c42b556a-165e-42e3-80d1-b044214d7e69)
 
-* From here, enter the relevant AD Information and Domain Admin Credentials to join the domain to vCenter.
+> [!Note]
+> Make sure to reboot the vCenter Server to apply the new changes.
 
-![image](https://github.com/user-attachments/assets/9d1036c2-f614-4e73-9220-ab11a65886ce)
+<img width="688" height="431" alt="image" src="https://github.com/user-attachments/assets/1fe7dfee-6db7-472d-9b2a-79951d2c1141" />
 
-![image](https://github.com/user-attachments/assets/11a2fe1b-3fd2-4f76-b93e-1544fd2254bf)
+* Next we need to create the following users and groups in AD that will be used to login and access our vcenter environment.
 
-* Lastly, reboot the vCenter Server to apply the new changes. Your AD Domain should now be selected as the default/primary Identity Source used to login to vCenter similar to the screenshot below.
+<img width="870" height="510" alt="image" src="https://github.com/user-attachments/assets/e38ca63b-7740-4d02-a72b-d5146f641907" />
 
-![image](https://github.com/user-attachments/assets/4679ace1-5383-4a32-a56d-e9a88d3b13ca)
+<img width="799" height="424" alt="image" src="https://github.com/user-attachments/assets/610c4687-7950-423b-88b3-7082c2357be9" />
+
+* From here, we need to add our AD as a vcenter identity source to allow login and management from Domain Users. Navigate to `Administration` > `Single Sign On` > `Configuration` > Select "Identity Sources" > Select "Add" and specify Identity Source Type as "Active Directory over LDAP"
+
+<img width="887" height="748" alt="image" src="https://github.com/user-attachments/assets/523b93cd-dea3-42d9-99f0-d9bbfe1d97cb" />
+
+* Your AD Domain should now be selected as the default/primary Identity Source used to login to vCenter similar to the screenshot below.
+
+<img width="1204" height="311" alt="image" src="https://github.com/user-attachments/assets/ef59a5b7-79c9-45c2-ad48-d8ace3cc46ff" />
 
 
 ## Adding Domain Admins to the vCenter Administrator Group
