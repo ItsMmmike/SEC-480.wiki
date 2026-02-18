@@ -93,4 +93,5 @@ w32tm /resync
 
 * Lastly, you should now be able to login and manage vCenter using my "mike-adm" domain admin user
 
-![image](https://github.com/user-attachments/assets/0ecc731a-0554-4693-bd4d-2a77190f42d5)
+
+![image](https://github.com/user-attachments/assets/b5771859-9649-4e5c-9d2c-13ee0833e7d3)
