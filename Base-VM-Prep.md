@@ -58,4 +58,27 @@ Create VM using the following specs
 
 For initial setup, you can mostly use default settings here and configure the base user
 
+Also install the OpenSSH server
 
+<img width="823" height="282" alt="image" src="https://github.com/user-attachments/assets/50c3b56c-ca0b-4fc7-860b-07471ab531c4" />
+
+Following the OS Install, run the following commands to prep the Base VM Image:
+
+```bash
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+```
+
+Run the following script to complete the remainder of the Base Image creation --> [Here](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh)
+
+```bash
+# Grab the setup script
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
+
+# Run setup script
+sudo bash ubuntu-srv.sh
+```
+
+## Xubuntu Server Setup
+> Configuration and commands used to setup a Xubuntu 25.04 Base VM
