@@ -80,5 +80,5 @@ wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/bas
 sudo bash ubuntu-srv.sh
 ```
 
-## Xubuntu Server Setup
+## Xubuntu Setup
 > Configuration and commands used to setup a Xubuntu 25.04 Base VM
