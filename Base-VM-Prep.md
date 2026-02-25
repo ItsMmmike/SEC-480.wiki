@@ -1,5 +1,5 @@
 ## VyOS Setup
-> Configuration and commands used to setup a Vyos base VM
+> Configuration and commands used to setup a Vyos Base VM
 Grab Install ISO and upload to Hypervisor Datastore\
 (Screenshot)
 
@@ -8,7 +8,7 @@ Grab Install ISO and upload to Hypervisor Datastore\
 
 Create VM using the following specs
 
-[1CPU, 2GB RAM, 8GB HDD - Thin Prov, VM Network]\
+[1CPU, 2GB RAM, 8GB HDD - Thin Prov, 2 Net Adapters on "VM Network"]\
 (Screenshot)
 
 Once you boot up your VM with the vyos ISO, we will need to install the OS. This can be done with the following command below:
@@ -36,4 +36,26 @@ shutdown -h now
 
 Once these commands are completed, set VM CDROM to Client Device
 
+<img width="803" height="611" alt="image" src="https://github.com/user-attachments/assets/b8ff724f-e538-4986-aec6-7286b242d7a5" />
+
 Finally take a "base" snapshot --> VM base image configuration complete!
+
+<img width="476" height="355" alt="image" src="https://github.com/user-attachments/assets/08e8a5aa-4a14-420f-aac6-63e18a84eb7b" />
+
+## Ubuntu Server Setup
+> Configuration and commands used to setup a Ubuntu Server 25.10 Base VM
+
+Grab Install ISO and upload to Hypervisor Datastore\
+(Screenshot)
+
+> [!Note]
+> Vyos install ISOs can be found on their official website [here](https://vyos.net/get/nightly-builds/).
+
+Create VM using the following specs
+
+[2CPU, 2GB RAM, 8GB HDD - Thin Prov, Net Adapter on "VM Network"]\
+(Screenshot)
+
+For initial setup, you can mostly use default settings here and configure the base user
+
+
