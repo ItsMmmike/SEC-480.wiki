@@ -74,6 +74,11 @@ $newvm | New-Snapshot -Name "Base"
 Get-VM $linkedname | Remove-VM -Confirm:$false
 ```
 
+The resulting VM creation can be seen below:
+
+<img width="858" height="312" alt="image" src="https://github.com/user-attachments/assets/f68d996b-fd07-4350-897b-9f49854f2762" />
+
+
 ### Ubuntu Server 25.10 Image Extraction
 
 The following PowerCLI bash script was used to create my "ubuntu-server-25.10.base" VM:
@@ -102,3 +107,7 @@ $newvm | New-Snapshot -Name "Base"
 # Cleanup temp linked clone VM
 Get-VM $linkedname | Remove-VM -Confirm:$false
 ```
+
+The resulting VM creation can be seen below:
+
+<img width="856" height="287" alt="image" src="https://github.com/user-attachments/assets/490f7278-f984-41f4-957f-a1361520a6bf" />
