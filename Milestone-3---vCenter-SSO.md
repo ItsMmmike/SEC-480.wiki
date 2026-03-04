@@ -3,7 +3,6 @@
 
 ## Guide Pages:
 * [[vCenter SSO Integration]]
-* [[Guide_Page_Template]]
 
 ## Reflection:
 (Info on what worked, what didn't, takeaways?)
