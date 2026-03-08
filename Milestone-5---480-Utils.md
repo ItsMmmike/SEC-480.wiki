@@ -2,6 +2,7 @@
 (Descrp of task)
 
 ## Guide Pages:
+* [[480-Utils PowerShell Module Setup]]
 * [[Guide_Page_Template]]
 
 ## Reflection:
