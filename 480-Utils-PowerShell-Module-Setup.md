@@ -46,7 +46,49 @@ code
 
 
 ## Creating a new PowerShell Module
-info goes here
 
+Create directory for 480-utils module files
+```
+# Module initialization needs to be completed in PowerShell
+pwsh
+
+mkdir modules
+cd ./modules/
+mkdir 480-utils
+cd ./480-utils/
+```
+
+Create Module File and Module Manifest
+```
+New-ModuleManifest -Path .\480-utils.psd1 -Author "itsmmmike" -RootModule '480-utils.psm1'
+```
+
+Create `480-utils.psm1` file + Push files and configs to GitHub Repo
+```
+touch 480-utils.psm1
+exit
+git add .
+git commit -m "480-utils module ini" 
+git push
+```
+
+### Adding Module to VSCode
+> Pre-Reqs: VSCode is installed, PowerShell Module has been initialized/created, Powershell Extension has been added to VSCode
+
+Once you reach this part of the setup, we need to add our custom PS Module to our VSCode script environment. In VSCode, open a new PowerShell terminal and navigate to your 480-utils file location. Then run the following commands:
+
+```
+# Installs PowerCLI for VSCode PS Terminal
+Install-Module -Name VMware.PowerCLI -Scope CurrentUser
+
+# Import PowerCLI Module
+Import-Module -Name VMware.PowerCLI
+
+# Add our custom module to VSCode PS Path
+$env:PSModulePath = $env:PSModulePath + ":/home/mike-adm/Documents/SEC-480/Milestone5/modules" 
+
+# Import Custom PS Module
+Import-Module "/home/mike-adm/Documents/SEC-480/Milestone5/modules" -Force
+```
 
 (screenshots)
