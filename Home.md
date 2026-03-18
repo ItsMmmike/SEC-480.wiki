@@ -13,6 +13,8 @@ This course is an advanced level investigation into automation technologies such
 * [[Milestone 3 - vCenter SSO]]
 * [[Milestone 4 - Cloning with PowerCLI]]
 * [[Milestone 5 - 480 Utils]]
+* [[Milestone 6 - Blue Network and Vyos Provisioning with Ansible]]
+* [[Milestone 7 - Deploying & Post Provisioning of BlueX Linux Servers]]
 
 ### Misc Docs/Notes:
 * [[Labs]]
