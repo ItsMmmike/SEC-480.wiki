@@ -90,5 +90,3 @@ $env:PSModulePath = $env:PSModulePath + ":/home/mike-adm/Documents/SEC-480/Miles
 # Import Custom PS Module
 Import-Module "/home/mike-adm/Documents/SEC-480/Milestone5/modules" -Force
 ```
-
-(screenshots)
