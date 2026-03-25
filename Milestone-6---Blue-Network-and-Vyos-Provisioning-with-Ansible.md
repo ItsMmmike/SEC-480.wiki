@@ -4,7 +4,3 @@ In this milestone, we add additional functionality to our SEC-480 PowerCLI Modul
 ## Guide Pages:
 * [[480Utils Update]]
 * [[blueX-fw config]]
-* [[Guide_Page_Template]]
-
-## Reflection:
-(Info on what worked, what didn't, takeaways?)
