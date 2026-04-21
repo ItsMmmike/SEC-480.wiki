@@ -4,8 +4,3 @@ In this week's milestone, we use Ansible to post provision a set of VMs that wer
 ## Guide Pages:
 * [[blueX-FW config Pt.2]]
 * [[Linux Server Post Provision via Ansible]]
-
-***
-## Deliverables
-Deliverable # - Description goes here
-(Screenshot)
