@@ -16,8 +16,8 @@ This course is an advanced level investigation into automation technologies such
 * [[Milestone 6 - Blue Network and Vyos Provisioning with Ansible]]
 * [[Milestone 7 - Deploying & Post Provisioning of BlueX Linux Servers]]
 * [[Milestone 8 - DevOpsSec SIEM Ansible Deployment]]
-* [[Milestone 9 - ]]
-* [[Milestone 10 - ]]
+* [[Milestone 9 - Blue.Local]]
+* [[Milestone 10 - Domain Provisioning]]
 
 ### Misc Docs/Notes:
 * [[Labs]]
