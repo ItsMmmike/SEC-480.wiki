@@ -3,5 +3,4 @@ In this milestone, we configure active directory domain services onto our BlueX 
 
 ## Guide Pages:
 * [[BlueX.local Configuration]]
-* [[Guide_Page_Template]]
 
