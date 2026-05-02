@@ -1,7 +1,7 @@
 ## Configuring new Win Server IP via PowerCLI
 > Config is needed so that we can connect and configure the rest of ADDS setup via Ansible
 
-After deploying a new Win Server 2019 VM, I proceeded to use my new 480Util function () to set the IP of my new Blue21-DC01 VM
+After deploying a new Win Server 2019 VM, I proceeded to use my new 480Util function "Set-WinIP" to set the IP of my new Blue21-DC01 VM
 
 <img width="883" height="743" alt="image" src="https://github.com/user-attachments/assets/680ecd31-ef45-4a60-a47b-ab0141babb69" />
 
@@ -50,7 +50,7 @@ all:
 ```
 
 
-The following "deploy-ADDS.yml" ansible playbook below was used to deploy 
+The following ["adds-deploy.yml"](https://github.com/ItsMmmike/SEC-480/blob/main/Milestone9/adds-deploy.yml) ansible playbook below was used to deploy 
 
 ```yaml
 # Playbook used to deploy ADDS onto a Windows Server
@@ -111,7 +111,7 @@ The following "deploy-ADDS.yml" ansible playbook below was used to deploy
 
     - name: Copy OU script
       ansible.windows.win_copy:
-        src: ~/deploy_ou.ps1
+        src: ~/Documents/SEC-480/Milestone9/deploy_ou.ps1
         dest: C:\Users\Administrator\deploy_ou.ps1
 
     - name: Run OU script
@@ -128,10 +128,10 @@ Import-Module ActiveDirectory
 New-ADOrganizationalUnit -Name "Blue21" -Path "DC=blue21,DC=local"
 
 New-ADOrganizationalUnit -Name "Accounts" -Path "DC=blue21,DC=local"
-New-ADOrganizationalUnit -Name "Groups" -Path "OU=Accounts,DC=blue21,DC=local"
+New-ADOrganizationalUnit -Name "Groups" -Path "OU=Accounts,OU=Blue21,DC=blue21,DC=local"
 New-ADOrganizationalUnit -Name "Computers" -Path "DC=blue21,DC=local"
-New-ADOrganizationalUnit -Name "Servers" -Path "OU=Computers,DC=blue21,DC=local"
-New-ADOrganizationalUnit -Name "Workstations" -Path "OU=Computers,DC=blue21,DC=local"
+New-ADOrganizationalUnit -Name "Servers" -Path "OU=Computers,OU=Blue21,DC=blue21,DC=local"
+New-ADOrganizationalUnit -Name "Workstations" -Path "OU=Computers,OU=Blue21,DC=blue21,DC=local"
 ```
 
 The result of the OU configuration can be seen below:
@@ -146,3 +146,14 @@ ansible-playbook -i inventory.yml adds-deploy.yml --ask-pass
 
 >[!Note]
 > The playbook should be run in same directory as Milestone 9 content as it will attempt to pull the OU configuration script from the same directory.
+
+## Validating Setup:
+
+To validate my AD setup, I inititiated an SSH login via my Mgmt01 and ran the following commands to confirm that the ansible settings were properly applied:
+
+```powershell
+hostname
+whoami
+Get-ADGroupMember -Identity "Domain Admins"
+Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=BLUE,DC=local' | Format-Table Name
+```
