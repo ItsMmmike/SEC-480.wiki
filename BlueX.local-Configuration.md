@@ -136,7 +136,7 @@ New-ADOrganizationalUnit -Name "Workstations" -Path "OU=Computers,OU=Blue21,DC=b
 
 The result of the OU configuration can be seen below:
 
-(image)
+<img width="379" height="223" alt="image" src="https://github.com/user-attachments/assets/4f247b36-5ea9-40c1-9ce8-ee00a984d889" />
 
 The following command was used to run the ansible playbook:
 
